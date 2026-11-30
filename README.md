@@ -6,7 +6,7 @@
 [![docs](https://raw.githubusercontent.com/flowscripter/template-bun-wasm-rust-library/badges/docs.svg)](https://flowscripter.github.io/template-bun-wasm-rust-library/index.html)
 [![license](https://raw.githubusercontent.com/flowscripter/template-bun-wasm-rust-library/badges/license.svg)](https://github.com/flowscripter/template-bun-wasm-rust-library/blob/main/LICENSE)
 
-> Project template for a Rust library compiled to WASM exposed as a Bun module.
+> Project template for a Rust library compiled to WASM exposed as a Bun module
 
 ## Template Usage
 
