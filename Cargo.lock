@@ -53,9 +53,9 @@ dependencies = [
 
 [[package]]
 name = "flowscripter_template_rust_library"
-version = "1.1.42"
+version = "1.1.45"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "76eb19a171d9ea7384edf25aa8b8f2f65da11833d304bcf0bbf9a56b7d81d073"
+checksum = "ce9846a7c826357897571ea992baec6cbb20c994faa8884a93e0e14ccf404976"
 
 [[package]]
 name = "futures-core"
@@ -147,9 +147,9 @@ checksum = "d6790f58c7ff633d8771f42965289203411a5e5c68388703c06e14f24770b41e"
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.18"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "proc-macro2"
