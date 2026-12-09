@@ -1,2 +1,2 @@
 [test]
-coveragePathIgnorePatterns = ["pkg/**"]
+coveragePathIgnorePatterns = ["pkg/**", "**/browser-bundle-*/**"]

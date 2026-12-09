@@ -6,9 +6,11 @@ import wasmPath from "../pkg/flowscripter_template_bun_wasm_rust_library_bg.wasm
 // Bun's file loader turns the import into an absolute path under the Bun runtime and into a path
 // relative to the bundle under `bun build --target browser`, so resolving it against
 // import.meta.url gives a file: URL or an http(s): URL beside the bundle, both of which fetch reads.
-const wasmBytes = await fetch(new URL(wasmPath, import.meta.url)).then((response) =>
-  response.arrayBuffer(),
-);
+// On Windows Bun gives a drive path such as D:\x.wasm, which URL would parse as a "d:" scheme.
+const wasmUrl = /^[A-Za-z]:[\\/]/.test(wasmPath)
+  ? `file:///${wasmPath.replaceAll("\\", "/")}`
+  : new URL(wasmPath, import.meta.url);
+const wasmBytes = await fetch(wasmUrl).then((response) => response.arrayBuffer());
 
 /**
  * Adds 3 and 3 and logs the result as "World 6"
