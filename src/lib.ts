@@ -1,21 +1,22 @@
 // oxlint-disable-next-line typescript/triple-slash-reference -- ambient .wasm module type must ship alongside this file for consumers
 /// <reference path="./wasm-module.d.ts" />
 import init, { add } from "../pkg/flowscripter_template_bun_wasm_rust_library.js";
+import wasmPath from "../pkg/flowscripter_template_bun_wasm_rust_library_bg.wasm";
 
-// TODO: when https://github.com/oven-sh/bun/pull/20503 is released I believe the following can be removed
-import wasm from "../pkg/flowscripter_template_bun_wasm_rust_library_bg.wasm";
-const wasmBuffer =
-  typeof Bun !== "undefined"
-    ? await Bun.file(wasm as unknown as URL).arrayBuffer()
-    : await fetch(wasm as unknown as URL).then((response) => response.arrayBuffer());
+// Bun's file loader turns the import into an absolute path under the Bun runtime and into a path
+// relative to the bundle under `bun build --target browser`, so resolving it against
+// import.meta.url gives a file: URL or an http(s): URL beside the bundle, both of which fetch reads.
+// On Windows Bun gives a drive path such as D:\x.wasm, which URL would parse as a "d:" scheme.
+const wasmUrl = /^[A-Za-z]:[\\/]/.test(wasmPath)
+  ? `file:///${wasmPath.replaceAll("\\", "/")}`
+  : new URL(wasmPath, import.meta.url);
+const wasmBytes = await fetch(wasmUrl).then((response) => response.arrayBuffer());
 
 /**
  * Adds 3 and 3 and logs the result as "World 6"
  */
 export async function world(): Promise<void> {
-  // init WASM module
-  // TODO: when https://github.com/oven-sh/bun/pull/20503 is released I believe the following can be simply `await init();`
-  await init({ module_or_path: wasmBuffer });
+  await init({ module_or_path: wasmBytes });
 
   console.info(`World ${add(3, 3)}`);
 }

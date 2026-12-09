@@ -77,6 +77,16 @@ classDiagram
     Foo <|-- Bar
 ```
 
+### WASM Loading
+
+`src/lib.ts` imports the `.wasm` file, which Bun's file loader turns into a path, then fetches `new URL(wasmPath, import.meta.url)` and passes the bytes to wasm-bindgen's `init({ module_or_path })`. The same code runs under Bun, where the URL is a `file:` URL, and in a browser bundle built with `bun build --target browser`, where the bundler copies the `.wasm` beside the bundle and the URL points next to it. Calling `init()` with no argument does not work in a Bun bundle, because the bundler does not rewrite wasm-bindgen's default `new URL("x_bg.wasm", import.meta.url)` or copy the file.
+
+Serve the `.wasm` beside the bundle, with CORS headers when it is on a different origin from the page. A host page with a Content Security Policy must allow `'wasm-unsafe-eval'` in `script-src`, otherwise the browser refuses to compile the module.
+
+### Freeing WASM Memory
+
+wasm-bindgen structs are not freed by garbage collection. A library built from this template that wraps a struct in a component must call the struct's `free()` in the component's `dispose()`, once. The template exports only functions, so it has no struct to free.
+
 ### API
 
 Link to auto-generated API docs:
