@@ -79,9 +79,9 @@ classDiagram
 
 ### WASM Loading
 
-`src/lib.ts` imports the `.wasm` file, which Bun's file loader turns into a path, then fetches `new URL(wasmPath, import.meta.url)` and passes the bytes to wasm-bindgen's `init({ module_or_path })`. The same code runs under Bun, where the URL is a `file:` URL, and in a browser bundle built with `bun build --target browser`, where the bundler copies the `.wasm` beside the bundle and the URL points next to it. Calling `init()` with no argument does not work in a Bun bundle, because the bundler does not rewrite wasm-bindgen's default `new URL("x_bg.wasm", import.meta.url)` or copy the file.
+`src/lib.ts` imports the `.wasm` file, which Bun's file loader turns into a path, then passes `new URL(wasmPath, import.meta.url)` to wasm-bindgen's `init({ module_or_path })`. On the first `world()` call, `init()` fetches the URL and hands the response to `WebAssembly.instantiateStreaming`, which compiles the module while the bytes download instead of buffering them first. The same code runs under Bun, where the URL is a `file:` URL, and in a browser bundle built with `bun build --target browser`, where the bundler copies the `.wasm` beside the bundle and the URL points next to it. Calling `init()` with no argument does not work in a Bun bundle, because the bundler does not rewrite wasm-bindgen's default `new URL("x_bg.wasm", import.meta.url)` or copy the file.
 
-Serve the `.wasm` beside the bundle, with CORS headers when it is on a different origin from the page. A host page with a Content Security Policy must allow `'wasm-unsafe-eval'` in `script-src`, otherwise the browser refuses to compile the module.
+Serve the `.wasm` beside the bundle with `Content-Type: application/wasm`, and with CORS headers when it is on a different origin from the page. With any other content type `instantiateStreaming` rejects the response, and wasm-bindgen logs a warning and falls back to downloading the whole file before compiling it. A host page with a Content Security Policy must allow `'wasm-unsafe-eval'` in `script-src`, otherwise the browser refuses to compile the module.
 
 ### Freeing WASM Memory
 
