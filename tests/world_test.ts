@@ -8,6 +8,24 @@ describe("World Tests", () => {
     info.mockClear();
   });
 
+  // Runs first: the WASM module is instantiated once, on the first world() call.
+  test("instantiates the WASM by streaming the fetch response", async () => {
+    const streaming = spyOn(WebAssembly, "instantiateStreaming");
+    const buffered = spyOn(WebAssembly, "instantiate");
+    const warn = spyOn(console, "warn");
+    try {
+      await world();
+      expect(streaming).toHaveBeenCalledTimes(1);
+      expect(streaming.mock.calls[0]![0]).toBeInstanceOf(Response);
+      expect(buffered).not.toHaveBeenCalled();
+      expect(warn).not.toHaveBeenCalled();
+    } finally {
+      streaming.mockRestore();
+      buffered.mockRestore();
+      warn.mockRestore();
+    }
+  });
+
   test("logs the sum computed by the WASM module", async () => {
     await world();
     expect(info).toHaveBeenCalledTimes(1);

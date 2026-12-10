@@ -25,15 +25,18 @@ describe("Browser Bundle Tests", async () => {
     expect(await entry!.text()).not.toContain("Bun.");
   });
 
-  test("loads the WASM relative to the bundle", async () => {
+  test("loads the WASM relative to the bundle by streaming it", async () => {
     const entry = result.outputs.find((output) => output.kind === "entry-point");
     const info = spyOn(console, "info");
+    const streaming = spyOn(WebAssembly, "instantiateStreaming");
     try {
       const bundle = await import(pathToFileURL(entry!.path).href);
       await bundle.world();
       expect(info).toHaveBeenCalledWith("World 6");
+      expect(streaming).toHaveBeenCalledTimes(1);
     } finally {
       info.mockRestore();
+      streaming.mockRestore();
     }
   });
 });
