@@ -1,6 +1,8 @@
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference -- ambient .wasm module type must ship alongside this file for consumers
 /// <reference path="./wasm-module.d.ts" />
-import init, { add } from "../pkg/flowscripter_template_bun_wasm_rust_library.js";
+import init, {
+  add,
+} from "../pkg/flowscripter_template_bun_wasm_rust_library.js";
 import wasmPath from "../pkg/flowscripter_template_bun_wasm_rust_library_bg.wasm";
 
 // Bun's file loader turns the import into an absolute path under the Bun runtime and into a path

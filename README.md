@@ -56,11 +56,17 @@ Test with coverage (CI merges the Rust and Bun line coverage and requires at lea
 
 Format:
 
-`bunx oxfmt`
+`bun fmt && cargo fmt`
 
-Lint:
+Format check:
 
-`cargo fmt && bunx oxlint index.ts src/ tests/`
+`bun fmt --check && cargo fmt -- --check`
+
+Lint (warnings fail the check):
+
+`bun lint --max-warnings=0 index.ts src/ tests/`
+
+Formatting and linting use Bun's built-in `bun fmt` and `bun lint` with their default style and rules. Lint warnings fail the check, as they do in CI.
 
 Generate HTML API documentation:
 

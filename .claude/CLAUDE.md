@@ -21,11 +21,15 @@ cargo test && bun test
 # Test with coverage
 bun test --coverage
 
-# Format
-bunx oxfmt
+# Format (auto-fixes in place)
+bun fmt
+cargo fmt
 
-# Lint
-cargo fmt && bunx oxlint index.ts src/ tests/
+# Format check
+bun fmt --check && cargo fmt -- --check
+
+# Lint (warnings fail the check)
+bun lint --max-warnings=0 index.ts src/ tests/
 
 # Generate API documentation
 bunx typedoc --readme none index.ts
